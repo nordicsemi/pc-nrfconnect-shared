@@ -7,6 +7,19 @@ This project does _not_ adhere to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) but contrary to it
 every new version is a new major version.
 
+## 265.0.0 - 2026-12-01
+
+### Changed
+
+- When importing Node built-in modules, it is now mandatory to use the `node:`
+  prefix (e.g. not `fs` but `node:fs`)
+
+### Steps to upgrade when using this package
+
+- Run `npm run check:lint -- --fix` to fix cases where the `node:` prefix was
+  not used. If you mock Node built-in modules in your unit tests, you have to
+  adjust those mocks manually.
+
 ## 264.0.0 - 2026-11-30
 
 ### Added

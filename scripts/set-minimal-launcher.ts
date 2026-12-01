@@ -7,8 +7,8 @@
  */
 
 import { green, red } from 'chalk';
-import { execSync } from 'child_process';
-import { readFileSync } from 'fs';
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import semver from 'semver';
 
 import {
