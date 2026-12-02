@@ -36,6 +36,10 @@ every new version is a new major version.
   the version already in `engines.nrfconnect` is used, so the script only
   installs the matching Electron version.
 
+### Fixed
+
+- Fixed an issue where application DFU init packets omitted the firmware type.
+
 ### Changed
 
 - Updated Nordic Thingy:91 X PCA number.
