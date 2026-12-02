@@ -28,10 +28,16 @@ export const versionsByLauncherVersion: Record<
         node: '24.18.1',
     },
 
-    '>=5.4.1': {
+    '>=5.4.1 <6.0.0-pre.1': {
         electron: '43.8.6',
         chrome: '150.0.7871',
         node: '24.22.1',
+    },
+
+    '>=6.0.0-pre.1': {
+        electron: '45.5.0',
+        chrome: '156.0.8078',
+        node: '24.22.3',
     },
 };
 
