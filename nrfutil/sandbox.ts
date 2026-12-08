@@ -72,6 +72,7 @@ export class NrfutilSandbox {
         version?: string,
         coreVersion?: string,
         onProgress?: OnProgress,
+        controller?: AbortController,
     ) {
         const sandbox = new NrfutilSandbox(
             baseDir,
@@ -82,8 +83,8 @@ export class NrfutilSandbox {
 
         onProgress?.(convertNrfutilProgress({ progressPercentage: 0 }));
 
-        if (!(await sandbox.isSandboxInstalled())) {
-            await sandbox.prepareSandbox(onProgress);
+        if (!(await sandbox.isSandboxInstalled(controller))) {
+            await sandbox.prepareSandbox(onProgress, controller);
         }
 
         onProgress?.(convertNrfutilProgress({ progressPercentage: 100 }));
@@ -135,10 +136,15 @@ export class NrfutilSandbox {
         return env;
     }
 
-    public getModuleVersion = async () => {
-        const results = await this.spawnNrfutil<ModuleVersion>(this.module, [
-            '--version',
-        ]);
+    public getModuleVersion = async (controller?: AbortController) => {
+        const results = await this.spawnNrfutil<ModuleVersion>(
+            this.module,
+            ['--version'],
+            undefined,
+            undefined,
+            undefined,
+            controller,
+        );
 
         if (results.info.length === 1) {
             return results.info[0];
@@ -157,8 +163,9 @@ export class NrfutilSandbox {
         throw new Error('Unexpected result');
     };
 
-    public isSandboxInstalled = () =>
-        this.executableExists() && this.commandReportsCorrectVersion();
+    public isSandboxInstalled = (controller?: AbortController) =>
+        this.executableExists() &&
+        this.commandReportsCorrectVersion(controller);
 
     private log = (message: LogMessage, pid: number | undefined) => {
         this.onLoggingHandlers.forEach(onLogging => onLogging(message, pid));
@@ -176,12 +183,15 @@ export class NrfutilSandbox {
         );
     }
 
-    private async commandReportsCorrectVersion() {
-        const moduleVersion = await this.getModuleVersion();
+    private async commandReportsCorrectVersion(controller?: AbortController) {
+        const moduleVersion = await this.getModuleVersion(controller);
         return moduleVersion.version === this.version;
     }
 
-    public prepareSandbox = async (onProgress?: OnProgress) => {
+    public prepareSandbox = async (
+        onProgress?: OnProgress,
+        controller?: AbortController,
+    ) => {
         try {
             // Clean up any residual sandbox from before if any
             if (this.env.NRFUTIL_HOME && fs.existsSync(this.env.NRFUTIL_HOME)) {
@@ -190,8 +200,8 @@ export class NrfutilSandbox {
                     force: true,
                 });
             }
-            await this.installNrfUtilCore(onProgress);
-            await this.installNrfUtilCommand(onProgress);
+            await this.installNrfUtilCore(onProgress, controller);
+            await this.installNrfUtilCommand(onProgress, controller);
         } catch (error) {
             if (this.env.NRFUTIL_HOME && fs.existsSync(this.env.NRFUTIL_HOME)) {
                 fs.rmSync(this.env.NRFUTIL_HOME, {
@@ -204,10 +214,16 @@ export class NrfutilSandbox {
         }
     };
 
-    private installNrfUtilCore = async (onProgress?: OnProgress) => {
+    private installNrfUtilCore = async (
+        onProgress?: OnProgress,
+        controller?: AbortController,
+    ) => {
         using tmpDir = createDisposableTempDir();
 
-        const nrfutilTarGzFile = await this.downloadNrfutilTarGz(tmpDir.path);
+        const nrfutilTarGzFile = await this.downloadNrfutilTarGz(
+            tmpDir.path,
+            controller,
+        );
 
         await this.install(
             'core',
@@ -217,7 +233,7 @@ export class NrfutilSandbox {
             onProgress,
             undefined,
             undefined,
-            undefined,
+            controller,
             env => ({
                 ...env,
                 NRFUTIL_BOOTSTRAP_TARBALL_PATH: nrfutilTarGzFile,
@@ -225,13 +241,16 @@ export class NrfutilSandbox {
         );
     };
 
-    private downloadNrfutilTarGz = async (folder: string) => {
+    private downloadNrfutilTarGz = async (
+        folder: string,
+        controller?: AbortController,
+    ) => {
         const baseUrl =
             'https://files.nordicsemi.com/ui/api/v1/download?isNativeBrowsing=true&repoKey=swtools&path=external/nrfutil/packages/nrfutil/';
         const fileName = `nrfutil-${getTriplet()}-${this.coreVersion}.tar.gz`;
         const url = baseUrl + fileName;
 
-        const response = await fetch(url);
+        const response = await fetch(url, { signal: controller?.signal });
         if (!response.ok) {
             throw new Error(`Failed to fetch ${url}: ${response.statusText}`);
         }
@@ -242,13 +261,19 @@ export class NrfutilSandbox {
         return filePath;
     };
 
-    public installNrfUtilCommand = (onProgress?: OnProgress) =>
+    public installNrfUtilCommand = (
+        onProgress?: OnProgress,
+        controller?: AbortController,
+    ) =>
         this.install(
             this.module,
             this.version,
             'install',
             [`${this.module}=${this.version}`, '--force'],
             onProgress,
+            undefined,
+            undefined,
+            controller,
         );
 
     public install = async (
