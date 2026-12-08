@@ -126,10 +126,10 @@
     },
     "devDependencies": {
         "@commander-js/extra-typings": "^10.0.3",
-        "electron": "32.1.2"
+        "electron": "42.11.16"
     },
     "peerDependencies": {
-        "electron": "32.1.2 || 43.4.0 || 43.8.6 || 45.5.0"
+        "electron": "42.11"
     },
     "typings": "./dist/typings/src/index.d.ts",
     "prettier": "./config/prettier.config.js"
