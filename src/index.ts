@@ -36,6 +36,7 @@ export { default as Button } from './Button/Button';
 export type { ButtonVariants } from './Button/Button';
 export { default as PseudoButton } from './PseudoButton/PseudoButton';
 export { default as Card } from './Card/Card';
+export { default as Checkbox } from './Checkbox/Checkbox';
 export { default as ErrorBoundary } from './ErrorBoundary/ErrorBoundary';
 export { default as StateSelector } from './StateSelector/StateSelector';
 export { default as Dropdown, type DropdownItem } from './Dropdown/Dropdown';
