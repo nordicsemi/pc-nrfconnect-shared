@@ -59,7 +59,7 @@ export const ToastNotification = ({
                 }
             }}
         >
-            <div className="tw-flex tw-items-start tw-gap-4 tw-px-3 tw-py-2">
+            <div className="tw-flex tw-items-center tw-gap-4 tw-px-3 tw-py-2">
                 <div className="tw-flex tw-flex-1 tw-items-center tw-gap-1">
                     {iconPath && (
                         <Icon
@@ -72,7 +72,7 @@ export const ToastNotification = ({
                 <button
                     type="button"
                     aria-label="Close"
-                    className="tw-mt-0.5 tw-flex tw-shrink-0 tw-border-0 tw-bg-transparent tw-p-0 tw-text-[inherit]"
+                    className="tw-flex tw-shrink-0 tw-border-0 tw-bg-transparent tw-p-0 tw-text-[inherit]"
                     onClick={() => setIsClosing(true)}
                 >
                     <Icon path={mdiClose} className="tw-size-4" />
