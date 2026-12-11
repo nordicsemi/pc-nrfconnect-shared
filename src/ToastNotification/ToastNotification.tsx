@@ -67,7 +67,9 @@ export const ToastNotification = ({
                             className="tw-size-4 tw-shrink-0"
                         />
                     )}
-                    <span className="tw-line-clamp-2">{message}</span>
+                    <span title={message} className="tw-line-clamp-2">
+                        {message}
+                    </span>
                 </div>
                 <button
                     type="button"
