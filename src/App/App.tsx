@@ -31,11 +31,11 @@ import {
 } from '../Device/deviceSlice';
 import ErrorBoundary from '../ErrorBoundary/ErrorBoundary';
 import ErrorDialog from '../ErrorDialog/ErrorDialog';
-import FlashMessages from '../FlashMessage/FlashMessage';
 import LogViewer from '../Log/LogViewer';
 import logger from '../logging';
 import NavBar from '../NavBar/NavBar';
 import telemetry from '../telemetry/telemetry';
+import ToastNotifications from '../ToastNotification/ToastNotifications';
 import classNames from '../utils/classNames';
 import {
     getPersistedCurrentPane,
@@ -183,7 +183,7 @@ const ConnectedApp: FC<ConnectedAppProps> = ({
                         <LogViewer />
                     </div>
                 </div>
-                <FlashMessages />
+                <ToastNotifications />
             </div>
             <VisibilityBar isSidePanelEnabled={sidePanel !== null} />
 

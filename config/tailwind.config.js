@@ -20,6 +20,25 @@ module.exports = {
             fontSize: {
                 '2xs': '0.625rem', // 10px
             },
+            keyframes: {
+                'toast-in': {
+                    from: { transform: 'translateX(-110%)' },
+                    to: { transform: 'translateX(0)' },
+                },
+                'toast-out': {
+                    from: { transform: 'translateX(0)' },
+                    to: { transform: 'translateX(-110%)' },
+                },
+                'toast-timer': {
+                    from: { transform: 'scaleX(1)' },
+                    to: { transform: 'scaleX(0)' },
+                },
+            },
+            animation: {
+                'toast-in': 'toast-in 300ms ease-out',
+                'toast-out': 'toast-out 300ms ease-in forwards',
+                'toast-timer': 'toast-timer 6s linear forwards',
+            },
         },
     },
     corePlugins: {

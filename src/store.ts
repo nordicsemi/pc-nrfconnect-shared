@@ -19,8 +19,8 @@ import { reducer as deviceAutoSelect } from './Device/deviceAutoSelectSlice';
 import { reducer as deviceSetup } from './Device/deviceSetupSlice';
 import { reducer as device } from './Device/deviceSlice';
 import { reducer as errorDialog } from './ErrorDialog/errorDialogSlice';
-import { reducer as flashMessages } from './FlashMessage/FlashMessageSlice';
 import { reducer as log } from './Log/logSlice';
+import { reducer as toastNotifications } from './ToastNotification/toastNotificationSlice';
 
 const ifBuiltForDevelopment = <X>(value: X) =>
     process.env.NODE_ENV === 'development' ? value : undefined;
@@ -37,7 +37,7 @@ export const rootReducerSpec = (appReducer: Reducer = noopReducer) => ({
     errorDialog,
     log,
     shortcuts,
-    flashMessages,
+    toastNotifications,
     confirmBeforeCloseDialog,
 });
 
