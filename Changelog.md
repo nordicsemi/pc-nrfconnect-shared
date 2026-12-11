@@ -7,6 +7,32 @@ This project does _not_ adhere to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) but contrary to it
 every new version is a new major version.
 
+## 268.0.0 - Unreleased
+
+### Added
+
+- Toast notifications: `showToast`, `ToastNotifications` and
+  `toastNotificationsReducer`.
+
+### Changed
+
+- Flash messages are replaced by toast notifications. They appear in the bottom
+  left, disappear after 6 seconds, and at most 3 are shown at once.
+
+### Removed
+
+- `addNewMessage`, `newInfoFlashMessage`, `newSuccessFlashMessage`,
+  `newWarningFlashMessage`, `newErrorFlashMessage` and `newCopiedFlashMessage`.
+
+### Steps to upgrade when using this package
+
+- Replace the flash message functions with
+  `dispatch(showToast({ message, variant }))`. There is no `dismissTime`
+  anymore.
+- Apps that do not use `App` also need to add `toastNotificationsReducer` to
+  their reducers under the key `toastNotifications` and render
+  `<ToastNotifications />` (optionally with `bottomOffset`).
+
 ## 267.0.0 - 2026-12-09
 
 ### Added
