@@ -182,13 +182,12 @@ export {
 } from './Parsers/shellParser';
 
 export {
-    addNewMessage,
-    newCopiedFlashMessage,
-    newInfoFlashMessage,
-    newWarningFlashMessage,
-    newErrorFlashMessage,
-    newSuccessFlashMessage,
-} from './FlashMessage/FlashMessageSlice';
+    showToast,
+    reducer as toastNotificationsReducer,
+    type ToastVariant,
+} from './ToastNotification/toastNotificationSlice';
+
+export { default as ToastNotifications } from './ToastNotification/ToastNotifications';
 
 export {
     getSelectedDropdownItem,
