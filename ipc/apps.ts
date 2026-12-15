@@ -82,7 +82,7 @@ export type App = LocalApp | DownloadableApp;
 
 export const channel = {
     getDownloadableApps: 'apps:get-downloadable-apps',
-    installDownloadableApp: 'apps:install-downloadable-app',
+    installDownloadableApp: 'apps:install-downloadable-app-with-result',
 };
 
 export const isDownloadable = (app?: App): app is DownloadableApp =>
@@ -127,10 +127,38 @@ const registerGetDownloadableApps = handle<GetDownloadableApps>(
 );
 
 // installDownloadableApp
+export type SuccessfulDownloadableAppInstall = ReturnType<
+    typeof successfulDownloadableAppInstall
+>;
+export const successfulDownloadableAppInstall = (
+    app: InstalledDownloadableApp | WithdrawnApp,
+) =>
+    ({
+        type: 'success',
+        app,
+    }) as const;
+
+export type FailedDownloadableAppInstall = ReturnType<
+    typeof failedDownloadableAppInstall
+>;
+export const failedDownloadableAppInstall = (
+    message: string,
+    details: string,
+) =>
+    ({
+        type: 'failure',
+        message,
+        details,
+    }) as const;
+
+export type InstallDownloadableAppResult =
+    | SuccessfulDownloadableAppInstall
+    | FailedDownloadableAppInstall;
+
 type InstallDownloadableApp = (
     app: DownloadableApp,
     version?: string,
-) => DownloadableApp;
+) => InstallDownloadableAppResult;
 
 const installDownloadableApp = invoke<InstallDownloadableApp>(
     channel.installDownloadableApp,
