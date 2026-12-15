@@ -6,7 +6,7 @@
 
 import semver, { type SemVer } from 'semver';
 
-export const minimalLauncherVersion = '5.2.0';
+export const minimalLauncherVersion = '6.0.0';
 
 export const versionsByLauncherVersion: Record<
     string,
@@ -16,25 +16,7 @@ export const versionsByLauncherVersion: Record<
         node: string;
     }
 > = {
-    '>=5.2.0 <5.4.0': {
-        electron: '32.1.2',
-        chrome: '128.0.6613',
-        node: '20.17.0',
-    },
-
-    '>=5.4.0 <5.4.1': {
-        electron: '43.4.0',
-        chrome: '150.0.7871',
-        node: '24.18.1',
-    },
-
-    '>=5.4.1 <6.0.0-pre.1': {
-        electron: '43.8.6',
-        chrome: '150.0.7871',
-        node: '24.22.1',
-    },
-
-    '>=6.0.0-pre.1': {
+    '>=6.0.0': {
         electron: '45.5.0',
         chrome: '156.0.8078',
         node: '24.22.3',

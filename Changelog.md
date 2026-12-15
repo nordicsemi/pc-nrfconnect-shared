@@ -7,6 +7,20 @@ This project does _not_ adhere to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) but contrary to it
 every new version is a new major version.
 
+## Unreleased
+
+### Changed
+
+- The return value of `installDownloadableApp` changed.
+- Requires at least version 6.0.0 of the launcher.
+
+### Steps to upgrade when using this package
+
+- Run `npx set-minimal-launcher 6.0.0`.
+- If `installDownloadableApp` is called and the return value is used (or if it
+  is expected, that an exception is thrown in case of an error), your code must
+  be adjusted to the new return value.
+
 ## 268.0.0 - 2026-12-14
 
 ### Added

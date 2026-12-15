@@ -1,6 +1,6 @@
 {
     "name": "@nordicsemiconductor/pc-nrfconnect-shared",
-    "version": "268.0.0",
+    "version": "0.0.0-After-launcher-6-release",
     "description": "Shared commodities for developing pc-nrfconnect-* packages",
     "repository": {
         "type": "git",
@@ -126,10 +126,10 @@
     },
     "devDependencies": {
         "@commander-js/extra-typings": "^10.0.3",
-        "electron": "32.1.2"
+        "electron": "45.5.0"
     },
     "peerDependencies": {
-        "electron": "32.1.2 || 43.4.0 || 43.8.6 || 45.5.0"
+        "electron": "45.5.0"
     },
     "typings": "./dist/typings/src/index.d.ts",
     "prettier": "./config/prettier.config.js"
