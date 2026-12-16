@@ -47,6 +47,14 @@ export { default as ExternalLink } from './Link/ExternalLink';
 export { default as FileLink } from './Link/FileLink';
 export { default as Overlay } from './Overlay/Overlay';
 
+export { Table } from './Table';
+export type {
+    TableCellContext,
+    TableColumn,
+    TableDataRow,
+    TableProps,
+} from './Table';
+
 export { default as SidePanel } from './SidePanel/SidePanel';
 export { Group } from './Group/Group';
 
