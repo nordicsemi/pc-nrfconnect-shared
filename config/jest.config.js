@@ -33,7 +33,7 @@ module.exports = (disabledMocks = []) => ({
         '^.+\\.[jt]sx?$': '@swc/jest',
     },
     transformIgnorePatterns: [
-        'node_modules/(?!(@nordicsemiconductor/pc-nrfconnect-shared)/)',
+        'node_modules/(?!(@nordicsemiconductor/pc-nrfconnect-shared|@tanstack)/)',
     ],
     setupFilesAfterEnv: [`${__dirname}/../test/setupTests.ts`],
     resolver: `${__dirname}/../test/jestResolver.js`,

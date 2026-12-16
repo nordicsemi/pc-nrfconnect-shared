@@ -172,6 +172,11 @@ module.exports = {
         },
         {
             files: ['*.ts', '*.tsx'],
+            settings: {
+                'import/resolver': {
+                    typescript: {},
+                },
+            },
             rules: {
                 'default-case': 'off',
                 'consistent-return': 'off',
