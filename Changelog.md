@@ -11,7 +11,7 @@ every new version is a new major version.
 
 ### Changed
 
-- Upgraded dependency semver
+- Upgraded dependencies: semver, uuid.
 
 ## 269.0.0 - 2026-12-18
 
