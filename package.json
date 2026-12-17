@@ -121,8 +121,8 @@
         "util": "0.12.5",
         "uuid": "11.1.1",
         "winston": "3.8.2",
-        "zod": "^3.22.2",
-        "zod-validation-error": "^1.5.0"
+        "zod": "4.6.7",
+        "zod-validation-error": "5.0.1"
     },
     "devDependencies": {
         "@commander-js/extra-typings": "^10.0.3",

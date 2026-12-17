@@ -24,20 +24,22 @@ export const parsePackageJson = parseWithPrettifiedErrorMessage(packageJson);
 // Apps have more required fields in their package.json
 
 const nrfConnectForDesktop = z.object({
-    supportedDevices: z.enum(knownDevicePcas).array().nonempty().optional(),
+    supportedDevices: z
+        .tuple([z.enum(knownDevicePcas)], z.enum(knownDevicePcas))
+        .optional(),
     nrfutil: nrfModules.optional(),
     nrfutilCore: semver,
     html: z.string(),
     autoUpdate: z.boolean().optional(),
     fixedSize: z
         .object({
-            width: z.number().int().positive(),
-            height: z.number().int().positive(),
+            width: z.int().positive(),
+            height: z.int().positive(),
         })
         .optional(),
 });
 
-const recordOfOptionalStrings = z.record(z.string().optional());
+const recordOfOptionalStrings = z.record(z.string(), z.string().optional());
 
 const engines = recordOfOptionalStrings.and(
     z.object({ nrfconnect: z.string() }),
@@ -46,7 +48,7 @@ const engines = recordOfOptionalStrings.and(
 const packageJsonApp = packageJson.extend({
     dependencies: recordOfOptionalStrings.optional(),
     description: z.string(),
-    homepage: z.string().url().optional(),
+    homepage: z.url().optional(),
     devDependencies: recordOfOptionalStrings.optional(),
     displayName: z.string(),
     engines,
@@ -56,7 +58,7 @@ const packageJsonApp = packageJson.extend({
     repository: z
         .object({
             type: z.string(),
-            url: z.string().url(),
+            url: z.url(),
         })
         .optional(),
 });
@@ -70,7 +72,9 @@ export const parsePackageJsonApp =
 // and html or nrfutilCore in it can also be undefined, so there we need to use this legacy variant
 const packageJsonLegacyApp = packageJsonApp.extend({
     nrfConnectForDesktop: nrfConnectForDesktop
-        .extend({ supportedDevices: z.array(z.string()).nonempty().optional() })
+        .extend({
+            supportedDevices: z.tuple([z.string()], z.string()).optional(),
+        })
         .partial({ html: true, nrfutilCore: true })
         .optional(),
 });

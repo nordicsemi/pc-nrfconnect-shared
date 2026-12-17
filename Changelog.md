@@ -11,7 +11,16 @@ every new version is a new major version.
 
 ### Changed
 
-- Upgraded dependencies: semver, systeminformation, uuid.
+- Upgraded dependencies: semver, systeminformation, uuid, zod,
+  zod-validation-error.
+
+### Steps to upgrade when using this package
+
+- If your app uses Zod, check if you are affected by the upgrade from Zod v3 to
+  v4. https://zod.dev/v4/changelog
+
+    There usually are not that many changes needed and running
+    `npx zod-v3-to-v4` might already accomplish them.
 
 ## 269.0.0 - 2026-12-18
 
