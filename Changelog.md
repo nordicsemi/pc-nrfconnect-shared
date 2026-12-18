@@ -13,6 +13,7 @@ every new version is a new major version.
 
 - Upgraded dependencies:
     - jest
+    - jest-environment-jsdom
     - postcss
     - protobufjs
     - semver
