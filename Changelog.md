@@ -11,8 +11,13 @@ every new version is a new major version.
 
 ### Changed
 
-- Upgraded dependencies: semver, systeminformation, uuid, zod,
-  zod-validation-error.
+- Upgraded dependencies:
+    - postcss
+    - semver
+    - systeminformation
+    - uuid
+    - zod
+    - zod-validation-error
 
 ### Steps to upgrade when using this package
 
