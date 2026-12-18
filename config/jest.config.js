@@ -9,7 +9,7 @@ const path = require('node:path');
 const mockDir = path.join(__dirname, '..', 'mocks');
 
 module.exports = (disabledMocks = []) => ({
-    testEnvironment: 'jsdom',
+    testEnvironment: `${__dirname}/../test/fetchEnvironment.ts`,
     moduleNameMapper: {
         '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2)$': `${mockDir}/fileMock.ts`,
         '\\.(css|scss)$': `${mockDir}/emptyMock.ts`,
