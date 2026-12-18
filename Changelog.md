@@ -14,6 +14,7 @@ every new version is a new major version.
 - Upgraded dependencies:
     - jest
     - jest-environment-jsdom
+    - npm-run-all2
     - postcss
     - protobufjs
     - semver

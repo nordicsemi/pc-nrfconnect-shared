@@ -89,7 +89,7 @@
         "klaw": "4.1.0",
         "lodash.range": "3.2.0",
         "mousetrap": "1.6.5",
-        "npm-run-all2": "6.0.5",
+        "npm-run-all2": "9.1.0",
         "nrf-intel-hex": "^1.4.0",
         "postcss": "8.5.34",
         "postcss-modules": "^6.0.0",
