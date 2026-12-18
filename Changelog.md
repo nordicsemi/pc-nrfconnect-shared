@@ -13,6 +13,7 @@ every new version is a new major version.
 
 - Upgraded dependencies:
     - postcss
+    - protobufjs
     - semver
     - systeminformation
     - uuid
