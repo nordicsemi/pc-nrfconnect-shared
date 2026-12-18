@@ -5,6 +5,9 @@
  */
 
 const fs = require('node:fs');
+const path = require('node:path');
+
+const remarkConfigPath = path.join(__dirname, 'remarkrc.mjs');
 
 const entriesInGitignore = fs
     .readFileSync('.gitignore', 'utf8')
@@ -15,9 +18,7 @@ module.exports = {
     reportUnusedDisableDirectives: true,
     parser: '@typescript-eslint/parser',
     parserOptions: {
-        projectService: {
-            allowDefaultProject: ['Changelog.md.ts*'],
-        },
+        projectService: true,
     },
     extends: [
         'eslint:recommended',
@@ -28,6 +29,7 @@ module.exports = {
         'plugin:jsonc/recommended-with-jsonc',
         'prettier',
     ],
+    settings: { 'mdx/remark-config-path': remarkConfigPath },
     ignorePatterns: [
         'doc/docs/',
         'package-lock.json',
@@ -66,21 +68,6 @@ module.exports = {
         'jsx-a11y/control-has-associated-label': 'off',
         'linebreak-style': 'off',
         'lines-between-class-members': 'off',
-        'md/remark': [
-            'error',
-            {
-                plugins: [
-                    'preset-lint-markdown-style-guide',
-                    'frontmatter',
-                    ['lint-emphasis-marker', false],
-                    ['lint-list-item-content-indent', false],
-                    ['lint-list-item-indent', false],
-                    ['lint-list-item-spacing', false],
-                    ['lint-no-duplicate-headings', false],
-                    ['lint-no-literal-urls', false],
-                ],
-            },
-        ],
         'no-console': 'off',
         'no-param-reassign': 'off',
         'no-restricted-imports': [
@@ -180,8 +167,11 @@ module.exports = {
         },
         {
             files: ['*.md'],
-            parser: 'markdown-eslint-parser',
+            parser: 'eslint-mdx',
+            parserOptions: { remarkConfigPath },
+            processor: 'mdx/remark',
             rules: {
+                'mdx/remark': 'error',
                 'prettier/prettier': ['error', { parser: 'markdown' }],
                 '@typescript-eslint/consistent-type-imports': 'off',
             },
@@ -221,7 +211,7 @@ module.exports = {
         'react-hooks',
         'prettier',
         'simple-import-sort',
-        'md',
+        'mdx',
     ],
     env: {
         es2021: true,
