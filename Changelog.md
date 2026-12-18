@@ -7,6 +7,19 @@ This project does _not_ adhere to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) but contrary to it
 every new version is a new major version.
 
+## 269.0.0 - 2026-12-18
+
+### Added
+
+- The fetch API (`fetch`, `Request`, `Response` and `Headers`) is available in
+  unit tests.
+
+### Changed
+
+- In unit tests `AbortController`, `AbortSignal` and `Blob` now come from Node
+  instead of jsdom. To go back to the previous test environment in a project,
+  set `testEnvironment: 'jsdom'` in its `jest.config.js`.
+
 ## 268.0.0 - 2026-12-14
 
 ### Added
