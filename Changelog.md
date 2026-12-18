@@ -12,6 +12,7 @@ every new version is a new major version.
 ### Changed
 
 - Upgraded dependencies:
+    - jest
     - postcss
     - protobufjs
     - semver
@@ -27,6 +28,11 @@ every new version is a new major version.
 
     There usually are not that many changes needed and running
     `npx zod-v3-to-v4` might already accomplish them.
+
+- Jest v30 removed various `expect` aliases, like `toBeCalledWith`. If in your
+  project the unit tests now fail because you used any of them, you can
+  automatically convert to the right names by running this:
+  `npm install --no-save eslint-plugin-jest; npx eslint --fix --rule 'jest/no-alias-methods: error' --plugin jest .; npm remove --no-save eslint-plugin-jest`
 
 ## 269.0.0 - 2026-12-18
 

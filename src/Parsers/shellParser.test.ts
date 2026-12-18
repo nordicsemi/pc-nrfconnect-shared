@@ -180,8 +180,8 @@ describe('shell command parser', () => {
     test('Verify that shell init char is sent on open', async () => {
         await CreateShellParser(mockModem(), mockTerminal());
 
-        expect(mockWrite).toBeCalledTimes(1);
-        expect(mockWrite).toBeCalledWith(
+        expect(mockWrite).toHaveBeenCalledTimes(1);
+        expect(mockWrite).toHaveBeenCalledWith(
             `${String.fromCharCode(12).toString()}${String.fromCharCode(
                 21,
             ).toString()}`,
@@ -205,14 +205,14 @@ describe('shell command parser', () => {
 
         await shellParser.enqueueRequest('Test Command');
 
-        expect(mockClose).toBeCalledTimes(0);
-        expect(mockWrite).toBeCalledTimes(0);
+        expect(mockClose).toHaveBeenCalledTimes(0);
+        expect(mockWrite).toHaveBeenCalledTimes(0);
 
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
     });
 
     test('Verify that enqueued not sent if modem is closed', async () => {
@@ -228,7 +228,7 @@ describe('shell command parser', () => {
         );
         await shellParser.enqueueRequest('Test Command');
 
-        expect(mockWrite).toBeCalledTimes(0);
+        expect(mockWrite).toHaveBeenCalledTimes(0);
     });
 
     test('Verify one time onSuccess callback is called when we have a response in one stream', async () => {
@@ -246,18 +246,21 @@ describe('shell command parser', () => {
             onError: mockOnError,
         });
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(1);
-        expect(mockOnSuccess).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
     });
 
     test('Verify one time onSuccess callback is called when we have a response in multiple streams', async () => {
@@ -275,20 +278,23 @@ describe('shell command parser', () => {
             onError: mockOnError,
         });
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from('Test Command\r\nResponse Val'));
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from('ue\r\nuart:~$'));
 
-        expect(mockOnSuccess).toBeCalledTimes(1);
-        expect(mockOnSuccess).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
     });
 
     test('Verify one time onFail callback is called when we have a response in one stream', async () => {
@@ -306,21 +312,21 @@ describe('shell command parser', () => {
             onError: mockOnError,
         });
 
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from('Test Command\r\nerror: Response Value\r\nuart:~$'),
         );
 
-        expect(mockOnError).toBeCalledTimes(1);
-        expect(mockOnError).toBeCalledWith(
+        expect(mockOnError).toHaveBeenCalledTimes(1);
+        expect(mockOnError).toHaveBeenCalledWith(
             'error: Response Value',
             'Test Command',
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify one time onFail callback is called when we have a response in multiple streams', async () => {
@@ -338,25 +344,25 @@ describe('shell command parser', () => {
             onError: mockOnError,
         });
 
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from('Test Command\r\nerror: Re'));
 
         onResponseCallback(Buffer.from('sponse Value\r\nuart'));
 
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from(':~$'));
 
-        expect(mockOnError).toBeCalledTimes(1);
-        expect(mockOnError).toBeCalledWith(
+        expect(mockOnError).toHaveBeenCalledTimes(1);
+        expect(mockOnError).toHaveBeenCalledWith(
             'error: Response Value',
             'Test Command',
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify that only one command is send at a time until we get a response', async () => {
@@ -379,14 +385,14 @@ describe('shell command parser', () => {
             onError: mockOnError,
         });
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from('Test Command 1\r\nResponse Value 1\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(1);
-        expect(mockOnSuccess).toBeCalledWith(
+        expect(mockOnSuccess).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
             'Response Value 1',
             'Test Command 1',
         );
@@ -395,15 +401,15 @@ describe('shell command parser', () => {
             Buffer.from('Test Command 2\r\nResponse Value 2\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(2);
-        expect(mockOnSuccess).toBeCalledWith(
+        expect(mockOnSuccess).toHaveBeenCalledTimes(2);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
             'Response Value 2',
             'Test Command 2',
         );
 
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify that onSuccess is called for the appropriate responses', async () => {
@@ -429,7 +435,7 @@ describe('shell command parser', () => {
             onError: mockOnError,
         });
 
-        expect(mockOnSuccess1).toBeCalledTimes(0);
+        expect(mockOnSuccess1).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from(
@@ -437,21 +443,21 @@ describe('shell command parser', () => {
             ),
         );
 
-        expect(mockOnSuccess1).toBeCalledTimes(1);
-        expect(mockOnSuccess1).toBeCalledWith(
+        expect(mockOnSuccess1).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess1).toHaveBeenCalledWith(
             'Response Value 1',
             'Test Command 1',
         );
 
-        expect(mockOnSuccess2).toBeCalledTimes(1);
-        expect(mockOnSuccess2).toBeCalledWith(
+        expect(mockOnSuccess2).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess2).toHaveBeenCalledWith(
             'Response Value 2',
             'Test Command 2',
         );
 
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify onError and onSuccess is called for the appropriate responses', async () => {
@@ -474,7 +480,7 @@ describe('shell command parser', () => {
             onError: mockOnError,
         });
 
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from(
@@ -482,20 +488,20 @@ describe('shell command parser', () => {
             ),
         );
 
-        expect(mockOnError).toBeCalledTimes(1);
-        expect(mockOnError).toBeCalledWith(
+        expect(mockOnError).toHaveBeenCalledTimes(1);
+        expect(mockOnError).toHaveBeenCalledWith(
             'error: Response Value 1',
             'Test Command 1',
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(1);
-        expect(mockOnSuccess).toBeCalledWith(
+        expect(mockOnSuccess).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
             'Response Value 2',
             'Test Command 2',
         );
 
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify permanent onSuccess callback is called when we have a response in one stream', async () => {
@@ -516,14 +522,17 @@ describe('shell command parser', () => {
 
         await shellParser.enqueueRequest('Test Command');
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(1);
-        expect(mockOnSuccess).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
         await shellParser.enqueueRequest('Test Command');
 
@@ -531,12 +540,15 @@ describe('shell command parser', () => {
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(2);
-        expect(mockOnSuccess).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess).toHaveBeenCalledTimes(2);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify permanent onSuccess callback is called when we have a response in multiple streams', async () => {
@@ -556,22 +568,25 @@ describe('shell command parser', () => {
         );
         await shellParser.enqueueRequest('Test Command');
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from('Test Com'));
 
         onResponseCallback(Buffer.from('mand\r\nResponse Val'));
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from('ue\r\nuart:~$'));
 
-        expect(mockOnSuccess).toBeCalledTimes(1);
-        expect(mockOnSuccess).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify onAnyCommand is called with success when we have a response', async () => {
@@ -589,8 +604,8 @@ describe('shell command parser', () => {
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnAnyCommandResponse).toBeCalledTimes(1);
-        expect(mockOnAnyCommandResponse).toBeCalledWith({
+        expect(mockOnAnyCommandResponse).toHaveBeenCalledTimes(1);
+        expect(mockOnAnyCommandResponse).toHaveBeenCalledWith({
             response: 'Response Value',
             command: 'Test Command',
             error: false,
@@ -612,8 +627,8 @@ describe('shell command parser', () => {
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnAnyCommandResponse).toBeCalledTimes(1);
-        expect(mockOnAnyCommandResponse).toBeCalledWith({
+        expect(mockOnAnyCommandResponse).toHaveBeenCalledTimes(1);
+        expect(mockOnAnyCommandResponse).toHaveBeenCalledWith({
             response: 'Response Value',
             command: 'Test Command',
             error: false,
@@ -637,33 +652,33 @@ describe('shell command parser', () => {
         );
         await shellParser.enqueueRequest('Test Command');
 
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from('Test Command\r\nerror: Response Value\r\nuart:~$'),
         );
 
-        expect(mockOnError).toBeCalledTimes(1);
-        expect(mockOnError).toBeCalledWith(
+        expect(mockOnError).toHaveBeenCalledTimes(1);
+        expect(mockOnError).toHaveBeenCalledWith(
             'error: Response Value',
             'Test Command',
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from('Test Command\r\nerror: Response Value\r\nuart:~$'),
         );
 
-        expect(mockOnError).toBeCalledTimes(2);
-        expect(mockOnError).toBeCalledWith(
+        expect(mockOnError).toHaveBeenCalledTimes(2);
+        expect(mockOnError).toHaveBeenCalledWith(
             'error: Response Value',
             'Test Command',
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify one time onFail callback is called when we have a response in multiple streams', async () => {
@@ -683,25 +698,25 @@ describe('shell command parser', () => {
         );
         await shellParser.enqueueRequest('Test Command');
 
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from('Test Command\r\nerror: Re'));
 
         onResponseCallback(Buffer.from('sponse Value\r\nuart'));
 
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from(':~$'));
 
-        expect(mockOnError).toBeCalledTimes(1);
-        expect(mockOnError).toBeCalledWith(
+        expect(mockOnError).toHaveBeenCalledTimes(1);
+        expect(mockOnError).toHaveBeenCalledWith(
             'error: Response Value',
             'Test Command',
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify permanent and one time onSuccess both callback is called when we have a response', async () => {
@@ -725,18 +740,21 @@ describe('shell command parser', () => {
             onError: mockOnError,
         });
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(2);
-        expect(mockOnSuccess).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess).toHaveBeenCalledTimes(2);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
     });
 
     test('Verify permanent and one time onFail callback is called when we have a response', async () => {
@@ -759,21 +777,21 @@ describe('shell command parser', () => {
             onError: mockOnError,
         });
 
-        expect(mockOnError).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
 
         onResponseCallback(
             Buffer.from('Test Command\r\nerror: Response Value\r\nuart:~$'),
         );
 
-        expect(mockOnError).toBeCalledTimes(2);
-        expect(mockOnError).toBeCalledWith(
+        expect(mockOnError).toHaveBeenCalledTimes(2);
+        expect(mockOnError).toHaveBeenCalledWith(
             'error: Response Value',
             'Test Command',
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify onShellLogging callback is called when we have a response logging shell in one stream', async () => {
@@ -792,14 +810,14 @@ describe('shell command parser', () => {
             ),
         );
 
-        expect(mockOnShellLogging).toBeCalledTimes(1);
-        expect(mockOnShellLogging).toBeCalledWith(
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(1);
+        expect(mockOnShellLogging).toHaveBeenCalledWith(
             '[00:01:46.862,640] <inf> main: v=3.595881,i=0.176776',
         );
 
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify onShellLogging callback is called when we have a response logging shell in multiple streams', async () => {
@@ -816,18 +834,18 @@ describe('shell command parser', () => {
             Buffer.from('[00:00:01.114,532] <inf> main: v=3.595881,i=0'),
         );
 
-        expect(mockOnShellLogging).toBeCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from('.176776\r\n'));
 
-        expect(mockOnShellLogging).toBeCalledTimes(1);
-        expect(mockOnShellLogging).toBeCalledWith(
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(1);
+        expect(mockOnShellLogging).toHaveBeenCalledWith(
             '[00:00:01.114,532] <inf> main: v=3.595881,i=0.176776',
         );
 
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify onShellLogging callback is called large timestamp', async () => {
@@ -846,14 +864,14 @@ describe('shell command parser', () => {
             ),
         );
 
-        expect(mockOnShellLogging).toBeCalledTimes(1);
-        expect(mockOnShellLogging).toBeCalledWith(
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(1);
+        expect(mockOnShellLogging).toHaveBeenCalledWith(
             '[1000:00:01.114,532] <inf> main: v=3.595881,i=0.176776',
         );
 
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
     });
 
     test('Verify onUnknown callback is called when we have a response that is not logging nor is it a registered command one stream', async () => {
@@ -870,12 +888,14 @@ describe('shell command parser', () => {
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnUnknown).toBeCalledTimes(1);
-        expect(mockOnUnknown).toBeCalledWith('Test Command\r\nResponse Value');
+        expect(mockOnUnknown).toHaveBeenCalledTimes(1);
+        expect(mockOnUnknown).toHaveBeenCalledWith(
+            'Test Command\r\nResponse Value',
+        );
 
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
     });
 
     test('Verify onUnknown callback is called when we have a response that is not logging nor is it a registered command multiple streams', async () => {
@@ -884,23 +904,25 @@ describe('shell command parser', () => {
             mockTerminal(),
             settings,
         );
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
 
         shellParser.onShellLoggingEvent(mockOnShellLogging);
         shellParser.onUnknownCommand(mockOnUnknown);
 
         onResponseCallback(Buffer.from('Test Command\r\nRespons'));
 
-        expect(mockOnUnknown).toBeCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
 
         onResponseCallback(Buffer.from('e Value\r\nuart:~$'));
 
-        expect(mockOnUnknown).toBeCalledTimes(1);
-        expect(mockOnUnknown).toBeCalledWith('Test Command\r\nResponse Value');
+        expect(mockOnUnknown).toHaveBeenCalledTimes(1);
+        expect(mockOnUnknown).toHaveBeenCalledWith(
+            'Test Command\r\nResponse Value',
+        );
 
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnSuccess).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
     });
 
     test('Verify permanent callback unregister removes the callback', async () => {
@@ -925,8 +947,11 @@ describe('shell command parser', () => {
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(1);
-        expect(mockOnSuccess).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
         unregister();
 
@@ -936,10 +961,10 @@ describe('shell command parser', () => {
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess).toBeCalledTimes(1);
-        expect(mockOnUnknown).toBeCalledTimes(0);
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
+        expect(mockOnSuccess).toHaveBeenCalledTimes(1);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
     });
 
     test('Verify permanent callback unregister removes the right callback', async () => {
@@ -980,14 +1005,23 @@ describe('shell command parser', () => {
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess1).toBeCalledTimes(1);
-        expect(mockOnSuccess1).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess1).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess1).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
-        expect(mockOnSuccess2).toBeCalledTimes(1);
-        expect(mockOnSuccess2).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess2).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess2).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
-        expect(mockOnSuccess3).toBeCalledTimes(1);
-        expect(mockOnSuccess3).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess3).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess3).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
         unregister2();
 
@@ -997,13 +1031,19 @@ describe('shell command parser', () => {
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess1).toBeCalledTimes(2);
-        expect(mockOnSuccess1).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess1).toHaveBeenCalledTimes(2);
+        expect(mockOnSuccess1).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
-        expect(mockOnSuccess2).toBeCalledTimes(1);
+        expect(mockOnSuccess2).toHaveBeenCalledTimes(1);
 
-        expect(mockOnSuccess3).toBeCalledTimes(2);
-        expect(mockOnSuccess3).toBeCalledWith('Response Value', 'Test Command');
+        expect(mockOnSuccess3).toHaveBeenCalledTimes(2);
+        expect(mockOnSuccess3).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
 
         unregister3();
 
@@ -1013,14 +1053,17 @@ describe('shell command parser', () => {
             Buffer.from('Test Command\r\nResponse Value\r\nuart:~$'),
         );
 
-        expect(mockOnSuccess1).toBeCalledTimes(3);
-        expect(mockOnSuccess1).toBeCalledWith('Response Value', 'Test Command');
-        expect(mockOnSuccess2).toBeCalledTimes(1);
-        expect(mockOnSuccess3).toBeCalledTimes(2);
+        expect(mockOnSuccess1).toHaveBeenCalledTimes(3);
+        expect(mockOnSuccess1).toHaveBeenCalledWith(
+            'Response Value',
+            'Test Command',
+        );
+        expect(mockOnSuccess2).toHaveBeenCalledTimes(1);
+        expect(mockOnSuccess3).toHaveBeenCalledTimes(2);
 
-        expect(mockOnUnknown).toBeCalledTimes(0);
-        expect(mockOnError).toBeCalledTimes(0);
-        expect(mockOnShellLogging).toBeCalledTimes(0);
+        expect(mockOnUnknown).toHaveBeenCalledTimes(0);
+        expect(mockOnError).toHaveBeenCalledTimes(0);
+        expect(mockOnShellLogging).toHaveBeenCalledTimes(0);
     });
 });
 
