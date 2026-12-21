@@ -7,6 +7,13 @@ This project does _not_ adhere to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) but contrary to it
 every new version is a new major version.
 
+## 270.0.0 - Unreleased
+
+### Changed
+
+- IPC event listener registration methods now return a cleanup function to
+  unregister the listener.
+
 ## 269.0.0 - 2026-12-18
 
 ### Added
