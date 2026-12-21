@@ -23,10 +23,15 @@ export const send =
 
 export const on =
     <T extends (...args: never[]) => void>(channel: string) =>
-    (handler: T) =>
-        ipcRenderer.on(channel, (_event, ...args: unknown[]) =>
-            handler(...(args as Parameters<T>)),
-        );
+    (handler: T) => {
+        const listener = (_event: unknown, ...args: unknown[]) =>
+            handler(...(args as Parameters<T>));
+        ipcRenderer.on(channel, listener);
+
+        return () => {
+            ipcRenderer.removeListener(channel, listener);
+        };
+    };
 
 // Broadcast with a subchannel
 
@@ -41,13 +46,7 @@ export const broadcast =
             target.send(`${channel}_${subChannel}`, ...args);
         });
 
-export const onBroadcasted =
-    <T extends (...args: never[]) => void>(
-        channel: string,
-        subChannel: string,
-    ) =>
-    (handler: T) =>
-        ipcRenderer.on(
-            `${channel}_${subChannel}`,
-            (_event, ...args: unknown[]) => handler(...(args as Parameters<T>)),
-        );
+export const onBroadcasted = <T extends (...args: never[]) => void>(
+    channel: string,
+    subChannel: string,
+) => on<T>(`${channel}_${subChannel}`);
