@@ -11,9 +11,9 @@
 import { Option, program } from 'commander';
 import LowlevelFtpClient from 'ftp';
 import { execSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import semver from 'semver';
-import calculateShasum from 'shasum';
 
 import { type AppInfo, type SourceJson } from '../ipc/MetaFiles';
 import { type PackageJsonApp } from '../ipc/schema/packageJson';
@@ -371,9 +371,16 @@ const ensurePackageExists = (filename: string) => {
     }
 };
 
-const getShasum = (filePath: string) => {
+const getShasum = async (filePath: string) => {
     try {
-        return calculateShasum(fs.readFileSync(filePath));
+        const hasher = crypto.createHash('sha1');
+
+        // eslint-disable-next-line no-restricted-syntax
+        for await (const chunk of fs.createReadStream(filePath)) {
+            hasher.update(chunk);
+        }
+
+        return hasher.digest('hex');
     } catch (error) {
         throw new Error(
             `Unable to read file when verifying shasum: ${filePath}. \nError: ${errorAsString(
@@ -383,7 +390,7 @@ const getShasum = (filePath: string) => {
     }
 };
 
-const packOrReadPackage = (options: Options): App => {
+const packOrReadPackage = async (options: Options): Promise<App> => {
     const packageJson = readPackageJson();
     const { name, version } = packageJson;
     const filename = `${name}-${version}.tgz`;
@@ -393,7 +400,7 @@ const packOrReadPackage = (options: Options): App => {
     } else {
         ensurePackageExists(filename);
     }
-    const shasum = getShasum(filename);
+    const shasum = await getShasum(filename);
 
     console.log(`Package name: ${name} version: ${version}`);
 
@@ -574,7 +581,7 @@ const main = async () => {
             checkChangelogHasCurrentEntry: options.deployOfficial,
         });
 
-        const app = packOrReadPackage(options);
+        const app = await packOrReadPackage(options);
 
         await client.initialise(options);
 

@@ -24,6 +24,10 @@ every new version is a new major version.
     - zod-validation-error
 - Switched from eslint-plugin-md to eslint-plugin-mdx.
 
+### Removed
+
+- Removed dependency shasum.
+
 ### Steps to upgrade when using this package
 
 - If your app uses Zod, check if you are affected by the upgrade from Zod v3 to
