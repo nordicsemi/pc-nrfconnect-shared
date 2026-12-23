@@ -7,6 +7,40 @@ This project does _not_ adhere to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) but contrary to it
 every new version is a new major version.
 
+## 270.0.0 - 2026-12-23
+
+### Changed
+
+- Upgraded dependencies:
+    - jest
+    - jest-environment-jsdom
+    - npm-run-all2
+    - postcss
+    - protobufjs
+    - semver
+    - systeminformation
+    - uuid
+    - zod
+    - zod-validation-error
+- Switched from eslint-plugin-md to eslint-plugin-mdx.
+
+### Removed
+
+- Removed dependency shasum.
+
+### Steps to upgrade when using this package
+
+- If your app uses Zod, check if you are affected by the upgrade from Zod v3 to
+  v4. https://zod.dev/v4/changelog
+
+    There usually are not that many changes needed and running
+    `npx zod-v3-to-v4` might already accomplish them.
+
+- Jest v30 removed various `expect` aliases, like `toBeCalledWith`. If in your
+  project the unit tests now fail because you used any of them, you can
+  automatically convert to the right names by running this:
+  `npm install --no-save eslint-plugin-jest; npx eslint --fix --rule 'jest/no-alias-methods: error' --plugin jest .; npm remove --no-save eslint-plugin-jest`
+
 ## 269.0.0 - 2026-12-18
 
 ### Added
@@ -2208,7 +2242,7 @@ The package.json can be changed as follows:
     - `apps.getDownloadableApps()`
     - `apps.installDownloadableApp(app, version?)`
     - `openWindow.openApp(app, openAppOptions?)` (This was previously exported
-      as `openAppWindow``)
+      as \`openAppWindow\`\`)
     - `openWindow.openLauncher()`
     - `preventSleep.start()`
     - `preventSleep.end(id)`
@@ -2376,12 +2410,12 @@ module.exports = {
 
 ### Changed
 
-- 'AppThunk<ReturnType>' to 'AppThunk<AppLayout, ReturnType>'
+- 'AppThunk<ReturnType>' to 'AppThunk\<AppLayout, ReturnType>'
 
 ### Steps to upgrade when using this package
 
 - If 'AppThunk' is used with return type generic, add AppLayout (RootState)
-  'AppThunk<AppLayout, ReturnType>'
+  'AppThunk\<AppLayout, ReturnType>'
 
 ## 64.0.0 - 2023-07-03
 
@@ -3965,19 +3999,23 @@ module.exports = require('pc-nrfconnect-shared/config/jest.config')();
   correctly. E.g. with a nRF52 Dongle with the RSSI app on this was shown:
 
 <!-- prettier-ignore-start -->
+
   <pre>
   - Current device:
     - name:          undefined
     - serialNumber:  [object Object]
     - cores:         undefined
     - website:       undefined</pre>
-  After this fix this is correctly shown like this:
+
+After this fix this is correctly shown like this:
+
   <pre>
   - Current device:
     - name:          nRF52 RSSI Dongle
     - serialNumber:  F31282696FF5
     - cores:         Unknown
     - website:       Unknown</pre>
+
 <!-- prettier-ignore-end -->
 
 ### Added
@@ -4806,9 +4844,11 @@ module.exports = require('pc-nrfconnect-shared/config/jest.config')();
 
 - The components `Slider`, `InlineInput` and `NumberInlineInput` now take a
   property `disabled`.
+
 - All other elements can also be rendered to have a disabled (opaque) look by
   adding the class name `disabled` to them. This does only change the look, not
   their behaviour.
+
 - A convenience function `classNames` can be used to construct compound class
   names. It filters out all values that are not strings. The idea of this
   function is to use it with conditionals and potentially unset values like
@@ -5323,7 +5363,7 @@ module.exports = require('pc-nrfconnect-shared/config/jest.config')();
 - Enhanced error dialogs:
     - Made URLs in error messages clickable (and more generally interpret them
       as markdown).
-    - Made error messages selectable again (regression) to enable copy&pasting
+    - Made error messages selectable again (regression) to enable copy\&pasting
       them.
     - Enabled custom error resolutions.
 

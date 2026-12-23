@@ -11,11 +11,11 @@ export type UrlString = string;
 export const sourceJsonSchema = z.object({
     name: z.string(),
     description: z.string().optional(),
-    apps: z.array(z.string().url()),
+    apps: z.array(z.url()),
 });
 export type SourceJson = z.infer<typeof sourceJsonSchema>;
 
-export const withdrawnJsonSchema = z.array(z.string().url());
+export const withdrawnJsonSchema = z.array(z.url());
 export type WithdrawnJson = z.infer<typeof withdrawnJsonSchema>;
 
 export type AppVersions = {

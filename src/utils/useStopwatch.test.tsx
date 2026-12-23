@@ -55,8 +55,11 @@ describe('Stop Watch', () => {
             timer: timerMock,
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(1);
-        expect(timerMock.setTimeout).toBeCalledWith(expect.anything(), 1000);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(1);
+        expect(timerMock.setTimeout).toHaveBeenCalledWith(
+            expect.anything(),
+            1000,
+        );
         expect(isRunning).toBeTruthy();
     });
 
@@ -67,8 +70,11 @@ describe('Stop Watch', () => {
             timer: timerMock,
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(1);
-        expect(timerMock.setTimeout).toBeCalledWith(expect.anything(), 1000);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(1);
+        expect(timerMock.setTimeout).toHaveBeenCalledWith(
+            expect.anything(),
+            1000,
+        );
         expect(stopwatch.isRunning).toBeTruthy();
 
         expectZeroElapsedTime(stopwatch);
@@ -94,13 +100,20 @@ describe('Stop Watch', () => {
             timer: timerMock,
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(1);
-        expect(timerMock.setTimeout).toBeCalledWith(expect.anything(), 1000);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(1);
+        expect(timerMock.setTimeout).toHaveBeenCalledWith(
+            expect.anything(),
+            1000,
+        );
         expect(stopwatch.isRunning).toBeTruthy();
 
         expectZeroElapsedTime(stopwatch);
 
-        expect(timerMock.setTimeout).nthCalledWith(1, expect.anything(), 1000);
+        expect(timerMock.setTimeout).toHaveBeenNthCalledWith(
+            1,
+            expect.anything(),
+            1000,
+        );
 
         mockNow.mockReturnValue(500);
 
@@ -121,8 +134,12 @@ describe('Stop Watch', () => {
             stopwatch.start(500);
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(2);
-        expect(timerMock.setTimeout).nthCalledWith(2, expect.anything(), 500);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(2);
+        expect(timerMock.setTimeout).toHaveBeenNthCalledWith(
+            2,
+            expect.anything(),
+            500,
+        );
     });
 
     test('Timer will not automatically start', () => {
@@ -132,7 +149,7 @@ describe('Stop Watch', () => {
             timer: timerMock,
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(0);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(0);
         expect(isRunning).toBeFalsy();
     });
 
@@ -143,7 +160,7 @@ describe('Stop Watch', () => {
             timer: timerMock,
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(0);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(0);
         expect(stopwatch.isRunning).toBeFalsy();
 
         mockNow.mockReturnValue(5000);
@@ -152,8 +169,11 @@ describe('Stop Watch', () => {
             stopwatch.start();
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(1);
-        expect(timerMock.setTimeout).toBeCalledWith(expect.anything(), 1000);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(1);
+        expect(timerMock.setTimeout).toHaveBeenCalledWith(
+            expect.anything(),
+            1000,
+        );
         expect(stopwatch.isRunning).toBeTruthy();
     });
 
@@ -164,8 +184,12 @@ describe('Stop Watch', () => {
             timer: timerMock,
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(1);
-        expect(timerMock.setTimeout).nthCalledWith(1, expect.anything(), 1000);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(1);
+        expect(timerMock.setTimeout).toHaveBeenNthCalledWith(
+            1,
+            expect.anything(),
+            1000,
+        );
         expect(stopwatch.isRunning).toBeTruthy();
 
         expectZeroElapsedTime(stopwatch);
@@ -176,7 +200,11 @@ describe('Stop Watch', () => {
             appCallback();
         });
 
-        expect(timerMock.setTimeout).nthCalledWith(2, expect.anything(), 800);
+        expect(timerMock.setTimeout).toHaveBeenNthCalledWith(
+            2,
+            expect.anything(),
+            800,
+        );
 
         expect(stopwatch.time).toBe(1200);
         expect(stopwatch.seconds).toBe(1);
@@ -190,7 +218,11 @@ describe('Stop Watch', () => {
             stopwatch.reset();
         });
 
-        expect(timerMock.setTimeout).nthCalledWith(3, expect.anything(), 1000);
+        expect(timerMock.setTimeout).toHaveBeenNthCalledWith(
+            3,
+            expect.anything(),
+            1000,
+        );
 
         expectZeroElapsedTime(stopwatch);
         expect(stopwatch.isRunning).toBeTruthy();
@@ -212,8 +244,11 @@ describe('Stop Watch', () => {
             appCallback();
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(2);
-        expect(timerMock.setTimeout).toBeCalledWith(expect.anything(), 1000);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(2);
+        expect(timerMock.setTimeout).toHaveBeenCalledWith(
+            expect.anything(),
+            1000,
+        );
 
         expect(stopwatch.time).toBe(1000);
         expect(stopwatch.seconds).toBe(1);
@@ -238,9 +273,17 @@ describe('Stop Watch', () => {
             appCallback();
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(2);
-        expect(timerMock.setTimeout).nthCalledWith(1, expect.anything(), 1000);
-        expect(timerMock.setTimeout).nthCalledWith(2, expect.anything(), 200);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(2);
+        expect(timerMock.setTimeout).toHaveBeenNthCalledWith(
+            1,
+            expect.anything(),
+            1000,
+        );
+        expect(timerMock.setTimeout).toHaveBeenNthCalledWith(
+            2,
+            expect.anything(),
+            200,
+        );
 
         expect(stopwatch.time).toBe(800);
         expect(stopwatch.seconds).toBe(0);
@@ -265,9 +308,17 @@ describe('Stop Watch', () => {
             appCallback();
         });
 
-        expect(timerMock.setTimeout).toBeCalledTimes(2);
-        expect(timerMock.setTimeout).nthCalledWith(1, expect.anything(), 1000);
-        expect(timerMock.setTimeout).nthCalledWith(2, expect.anything(), 800);
+        expect(timerMock.setTimeout).toHaveBeenCalledTimes(2);
+        expect(timerMock.setTimeout).toHaveBeenNthCalledWith(
+            1,
+            expect.anything(),
+            1000,
+        );
+        expect(timerMock.setTimeout).toHaveBeenNthCalledWith(
+            2,
+            expect.anything(),
+            800,
+        );
 
         expect(stopwatch.time).toBe(1200);
         expect(stopwatch.seconds).toBe(1);
